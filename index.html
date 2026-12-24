@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saffra | Wood-fired Mediterranean kitchen</title>
+<meta name="description" content="Saffra is a modern Mediterranean kitchen cooking over wood fire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --olive: #17241F;
+    --linen: #EEF0EA;
+    --brass: #B8975A;
+    --pom: #7A1F2B;
+    --ink: #1E1E1B;
+    --pad: clamp(1.25rem, 6vw, 6rem);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body { font: 400 1.05rem/1.65 Figtree, sans-serif; background: var(--linen); color: var(--ink); }
+  h1, h2, h3 { font-family: "Bodoni Moda", serif; font-weight: 400; line-height: 1.1; }
+  h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); margin-bottom: 1.25rem; }
+  h3 { font-size: 1.35rem; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; background: #33443c; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+  section { padding: 6rem var(--pad); }
+
+  /* Navigation */
+  header {
+    position: fixed; inset: 0 0 auto; z-index: 20;
+    height: 4.5rem; padding: 0 var(--pad);
+    display: flex; align-items: center; justify-content: space-between;
+    color: var(--linen); transition: background .3s, box-shadow .3s;
+  }
+  header.scrolled, header.open { background: var(--olive); box-shadow: 0 1px 0 rgba(184,151,90,.4); }
+  .logo { position: relative; z-index: 2; font: 500 1.7rem "Bodoni Moda", serif; text-decoration: none; }
+  nav { display: flex; gap: 2.25rem; }
+  nav a { text-decoration: none; padding: .4rem 0; border-bottom: 1px solid transparent; transition: border-color .3s; }
+  nav a:hover { border-color: var(--brass); }
+  .toggle { display: none; position: relative; z-index: 2; background: none; border: 0; color: inherit; font: 600 1rem Figtree, sans-serif; padding: .75rem 0; cursor: pointer; }
+
+  /* Buttons */
+  .btn {
+    display: inline-block; padding: .95rem 1.6rem; text-decoration: none;
+    font-weight: 600; border: 1px solid var(--brass); transition: transform .25s, background .25s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-main { background: var(--pom); color: #fff; }
+  .btn-main:hover { background: #932734; }
+
+  /* Hero */
+  .hero {
+    background: var(--olive); color: var(--linen);
+    min-height: 100vh; min-height: 100svh; padding-top: 7rem;
+    display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 4rem; align-items: center;
+  }
+  .hero h1 { font-size: clamp(2.8rem, 6.5vw, 6rem); margin-bottom: 1.5rem; }
+  .hero p { max-width: 30rem; margin-bottom: 2rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .arch { border-radius: 999px 999px 0 0; overflow: hidden; border: 1px solid var(--brass); padding: .6rem; }
+  .arch img { border-radius: 999px 999px 0 0; }
+  .hero .arch { height: min(75vh, 44rem); }
+  .hero > * { animation: rise 1s ease both; }
+  .hero .arch { animation-delay: .2s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+  /* Menu */
+  .menu { max-width: 70rem; margin: auto; text-align: center; }
+  .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin: 2rem 0 3rem; }
+  .tabs button {
+    font: 500 1rem Figtree, sans-serif; color: var(--ink); background: none;
+    border: 1px solid var(--brass); padding: .75rem 1.3rem; cursor: pointer; transition: .25s;
+  }
+  .tabs button[aria-selected="true"] { background: var(--olive); color: var(--linen); border-color: var(--olive); }
+  .panel { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2rem 4rem; text-align: left; animation: fade .5s ease; }
+  @keyframes fade { from { opacity: 0; } }
+  .dish { border-bottom: 1px solid rgba(184,151,90,.6); padding-bottom: 1.25rem; }
+  .dish div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .dish span { font-weight: 600; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4rem; align-items: center; border-top: 1px solid var(--brass); }
+  .about p { margin-bottom: 1rem; max-width: 34rem; }
+  .photos { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); }
+  .photos .arch { grid-area: 1 / 1 / 2 / 9; height: 28rem; }
+  .photos .second { grid-area: 1 / 6 / 2 / 13; height: 16rem; align-self: end; margin-bottom: -3rem; border: .5rem solid var(--linen); position: relative; }
+
+  /* Contact */
+  .contact { background: var(--olive); color: var(--linen); display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 3rem; }
+  .contact h3 { margin: 1.75rem 0 .5rem; }
+  .contact address { font-style: normal; }
+  .contact .btn { margin-top: 2rem; }
+  iframe { width: 100%; height: 100%; min-height: 22rem; border: 1px solid var(--brass); }
+  footer { background: var(--olive); color: var(--linen); text-align: center; padding: 2rem var(--pad) 6rem; border-top: 1px solid rgba(184,151,90,.4); }
+
+  .float {
+    position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 10;
+    box-shadow: 0 8px 24px rgba(0,0,0,.3); border-radius: 3rem;
+  }
+
+  /* Tablet and mobile */
+  @media (max-width: 850px) {
+    .toggle { display: block; }
+    nav {
+      position: fixed; inset: 0; background: var(--olive);
+      flex-direction: column; align-items: center; justify-content: center;
+      overflow-y: auto; visibility: hidden; opacity: 0; transition: opacity .3s, visibility .3s;
+    }
+    header.open nav { visibility: visible; opacity: 1; }
+    nav a { font: 400 2rem "Bodoni Moda", serif; }
+    section { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+    .hero, .about, .contact, .panel { grid-template-columns: minmax(0,1fr); }
+    .hero { padding-top: 7rem; gap: 3rem; }
+    .hero .arch { height: 28rem; }
+    .photos { margin-bottom: 3rem; }
+    .photos .arch { height: 22rem; }
+    .photos .second { height: 12rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <a class="logo" href="#home">Saffra</a>
+  <button class="toggle" id="toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#home">Home</a>
+    <a href="#menu">Our menu</a>
+    <a href="#about">About</a>
+    <a href="#contact">Visit us</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div>
+      <h1>Dinner from the wood fire</h1>
+      <p>Modern Mediterranean cooking, made for sharing and served without hurry.</p>
+      <div class="actions">
+        <a class="btn btn-main whatsapp" href="#contact">Reserve on WhatsApp</a>
+        <a class="btn" href="#menu">See the menu</a>
+      </div>
+    </div>
+    <div class="arch">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80" alt="Warmly lit restaurant dining room">
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="menu">
+      <h2>Our menu</h2>
+      <p>Seasonal plates, cooked over oak and olive wood.</p>
+      <div class="tabs" role="tablist" aria-label="Menu courses">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Starters</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Mains</button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Desserts</button>
+        <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Drinks</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+        <article class="dish"><div><h3>Charred flatbread</h3><span>£8</span></div><p>Za'atar, cultured butter, sea salt</p></article>
+        <article class="dish"><div><h3>Smoked aubergine</h3><span>£11</span></div><p>Tahini, pomegranate, mint</p></article>
+        <article class="dish"><div><h3>Fire-roasted prawns</h3><span>£16</span></div><p>Chilli, garlic, preserved lemon</p></article>
+        <article class="dish"><div><h3>Whipped feta</h3><span>£10</span></div><p>Burnt honey, thyme, pistachio</p></article>
+      </div>
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <article class="dish"><div><h3>Lamb shoulder</h3><span>£32</span></div><p>Slow-roasted, date glaze, herbs</p></article>
+        <article class="dish"><div><h3>Whole sea bream</h3><span>£29</span></div><p>Fennel, capers, lemon oil</p></article>
+        <article class="dish"><div><h3>Saffron chicken</h3><span>£24</span></div><p>Half chicken, garlic yoghurt</p></article>
+        <article class="dish"><div><h3>Wood-fired cauliflower</h3><span>£19</span></div><p>Almond cream, golden raisins</p></article>
+      </div>
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <article class="dish"><div><h3>Burnt cheesecake</h3><span>£10</span></div><p>Orange blossom, roasted figs</p></article>
+        <article class="dish"><div><h3>Olive oil cake</h3><span>£9</span></div><p>Citrus, whipped mascarpone</p></article>
+        <article class="dish"><div><h3>Chocolate tart</h3><span>£11</span></div><p>Sea salt, hazelnut</p></article>
+        <article class="dish"><div><h3>Rose milk pudding</h3><span>£8</span></div><p>Pistachio, pomegranate</p></article>
+      </div>
+      <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+        <article class="dish"><div><h3>Mint lemonade</h3><span>£6</span></div><p>Fresh lemon, crushed ice</p></article>
+        <article class="dish"><div><h3>Hibiscus cooler</h3><span>£6</span></div><p>Ginger, lime</p></article>
+        <article class="dish"><div><h3>Cardamom coffee</h3><span>£5</span></div><p>Slow-brewed, served with dates</p></article>
+        <article class="dish"><div><h3>Fresh herb tea</h3><span>£4</span></div><p>Sage, mint, verbena</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div>
+      <h2>A table built around fire</h2>
+      <p>Saffra began with a simple idea: good ingredients, an open flame and time to enjoy them.</p>
+      <p>Our kitchen bakes, roasts and smokes over wood, drawing on the flavours of the Mediterranean coast.</p>
+    </div>
+    <div class="photos">
+      <div class="arch"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80" alt="Cooking in the kitchen" loading="lazy"></div>
+      <img class="second" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80" alt="Flame-grilled dish" loading="lazy">
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div>
+      <h2>Visit us</h2>
+      <address>Zamalek, Cairo, Egypt</address>
+      <h3>Opening hours</h3>
+      <p>Sunday to Saturday: 3 pm to 1 am<br>Friday: 3 pm to 11:30 pm</p>
+      <h3>Contact</h3>
+      <p><a href="tel:+201122277828">+20 112 227 7828</a><br><a href="mailto:zomieldib@gmail.com">zomieldib@gmail.com</a></p>
+      <a class="btn btn-main whatsapp" href="#contact">Reserve on WhatsApp</a>
+    </div>
+    <!-- Sample location: change "Valletta, Malta" to your address -->
+<iframe title="Map showing a sample location" loading="lazy" src="https://www.google.com/maps?q=Zamalek,Cairo,Egypt&output=embed"></iframe>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Saffra. A fictional restaurant.</footer>
+
+<a class="btn btn-main float whatsapp" href="#contact">WhatsApp</a>
+
+<script>
+  // Change this to your number: country code first, digits only
+  const WHATSAPP_NUMBER = "01122277828";
+  const MESSAGE = "Hello Saffra, I'd like to reserve a table.\nName:\nDate:\nTime:\nGuests:";
+
+  // WhatsApp buttons
+  document.querySelectorAll(".whatsapp").forEach(link => {
+    link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(MESSAGE)}`;
+    link.target = "_blank";
+    link.rel = "noopener";
+  });
+
+  // Navigation
+  const header = document.getElementById("header");
+  const toggle = document.getElementById("toggle");
+
+  function setMenu(open) {
+    header.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open);
+    toggle.textContent = open ? "Close" : "Menu";
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  toggle.addEventListener("click", () => setMenu(!header.classList.contains("open")));
+  document.querySelectorAll("#nav a, .logo").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+  window.matchMedia("(min-width: 851px)").addEventListener("change", () => setMenu(false));
+
+  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 30);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Menu tabs (click or arrow keys)
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+
+  function selectTab(selected) {
+    tabs.forEach(tab => {
+      const active = tab === selected;
+      tab.setAttribute("aria-selected", active);
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
+    });
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => selectTab(tab));
+    tab.addEventListener("keydown", e => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      selectTab(next);
+      next.focus();
+    });
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
