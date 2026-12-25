@@ -6,276 +6,483 @@
 <title>Saffra | Wood-fired Mediterranean kitchen</title>
 <meta name="description" content="Saffra is a modern Mediterranean kitchen cooking over wood fire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --olive: #17241F;
-    --linen: #EEF0EA;
-    --brass: #B8975A;
-    --pom: #7A1F2B;
-    --ink: #1E1E1B;
-    --pad: clamp(1.25rem, 6vw, 6rem);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
-  body { font: 400 1.05rem/1.65 Figtree, sans-serif; background: var(--linen); color: var(--ink); }
-  h1, h2, h3 { font-family: "Bodoni Moda", serif; font-weight: 400; line-height: 1.1; }
-  h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); margin-bottom: 1.25rem; }
-  h3 { font-size: 1.35rem; }
-  img { display: block; width: 100%; height: 100%; object-fit: cover; background: #33443c; }
-  a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
-  section { padding: 6rem var(--pad); }
+:root{--olive:#17241F;--linen:#EEF0EA;--brass:#B8975A;--pom:#7A1F2B;--ink:#1E1E1B;--pad:clamp(1.25rem,6vw,6rem);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font:400 1.05rem/1.65 Figtree,sans-serif;background:var(--linen);color:var(--ink);overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",serif;font-weight:400;line-height:1.08}
+h2{font-size:clamp(2.5rem,6vw,5rem);margin-bottom:1.25rem;text-wrap:balance}
+a{color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.skip{position:fixed;top:.5rem;left:.5rem;z-index:70;background:var(--linen);color:var(--ink);padding:.6rem 1rem;translate:0 -200%}
+.skip:focus{translate:none}
+.media{overflow:hidden;background:radial-gradient(circle at 50% 80%,#7A1F2B,#17241F 70%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-  /* Navigation */
-  header {
-    position: fixed; inset: 0 0 auto; z-index: 20;
-    height: 4.5rem; padding: 0 var(--pad);
-    display: flex; align-items: center; justify-content: space-between;
-    color: var(--linen); transition: background .3s, box-shadow .3s;
-  }
-  header.scrolled, header.open { background: var(--olive); box-shadow: 0 1px 0 rgba(184,151,90,.4); }
-  .logo { position: relative; z-index: 2; font: 500 1.7rem "Bodoni Moda", serif; text-decoration: none; }
-  nav { display: flex; gap: 2.25rem; }
-  nav a { text-decoration: none; padding: .4rem 0; border-bottom: 1px solid transparent; transition: border-color .3s; }
-  nav a:hover { border-color: var(--brass); }
-  .toggle { display: none; position: relative; z-index: 2; background: none; border: 0; color: inherit; font: 600 1rem Figtree, sans-serif; padding: .75rem 0; cursor: pointer; }
+.loader{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--olive);color:var(--brass);font:400 clamp(3rem,10vw,6rem) "Bodoni Moda",serif;pointer-events:none;animation:curtain .7s .35s var(--ease) forwards}
+@keyframes curtain{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--brass);transform-origin:left;transform:scaleX(0);z-index:40}
 
-  /* Buttons */
-  .btn {
-    display: inline-block; padding: .95rem 1.6rem; text-decoration: none;
-    font-weight: 600; border: 1px solid var(--brass); transition: transform .25s, background .25s;
-  }
-  .btn:hover { transform: translateY(-2px); }
-  .btn-main { background: var(--pom); color: #fff; }
-  .btn-main:hover { background: #932734; }
+header{position:fixed;inset:0 0 auto;z-index:30;height:4.25rem;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;color:var(--linen);transition:background-color .4s,translate .4s var(--ease)}
+header.scrolled{background:var(--olive);box-shadow:0 1px 0 #b8975a66}
+header.away{translate:0 -100%}
+header.away:focus-within{translate:none}
+.logo{position:relative;z-index:2;font:500 1.7rem "Bodoni Moda",serif;text-decoration:none}
+nav{display:flex;gap:2.25rem}
+nav a{text-decoration:none;padding:.4rem 0;background:linear-gradient(var(--brass),var(--brass)) right bottom/0 1px no-repeat;transition:background-size .4s var(--ease)}
+nav a:hover,nav a.active{background-size:100% 1px;background-position:left bottom}
+.toggle{display:none;position:relative;z-index:2;background:none;border:0;color:inherit;font:600 1rem Figtree,sans-serif;padding:.75rem 0;cursor:pointer}
 
-  /* Hero */
-  .hero {
-    background: var(--olive); color: var(--linen);
-    min-height: 100vh; min-height: 100svh; padding-top: 7rem;
-    display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 4rem; align-items: center;
-  }
-  .hero h1 { font-size: clamp(2.8rem, 6.5vw, 6rem); margin-bottom: 1.5rem; }
-  .hero p { max-width: 30rem; margin-bottom: 2rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: 1rem; }
-  .arch { border-radius: 999px 999px 0 0; overflow: hidden; border: 1px solid var(--brass); padding: .6rem; }
-  .arch img { border-radius: 999px 999px 0 0; }
-  .hero .arch { height: min(75vh, 44rem); }
-  .hero > * { animation: rise 1s ease both; }
-  .hero .arch { animation-delay: .2s; }
-  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.btn{display:inline-block;position:relative;overflow:hidden;isolation:isolate;padding:1rem 1.7rem;border:1px solid var(--brass);text-decoration:none;font-weight:600;border-radius:3rem;transition:translate .25s,scale .15s,color .3s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--brass);translate:0 101%;transition:translate .45s var(--ease)}
+.btn:focus-visible::before{translate:0}
+.btn:focus-visible{color:var(--olive)}
+@media(hover:hover){.btn:hover::before{translate:0}.btn:hover{color:var(--olive)}}
+.btn:active{scale:.95}
+.main{background:var(--pom);color:#fff}
 
-  /* Menu */
-  .menu { max-width: 70rem; margin: auto; text-align: center; }
-  .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin: 2rem 0 3rem; }
-  .tabs button {
-    font: 500 1rem Figtree, sans-serif; color: var(--ink); background: none;
-    border: 1px solid var(--brass); padding: .75rem 1.3rem; cursor: pointer; transition: .25s;
-  }
-  .tabs button[aria-selected="true"] { background: var(--olive); color: var(--linen); border-color: var(--olive); }
-  .panel { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2rem 4rem; text-align: left; animation: fade .5s ease; }
-  @keyframes fade { from { opacity: 0; } }
-  .dish { border-bottom: 1px solid rgba(184,151,90,.6); padding-bottom: 1.25rem; }
-  .dish div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-  .dish span { font-weight: 600; }
+.hero{position:relative;min-height:100svh;padding:7rem var(--pad) 6rem;background:radial-gradient(ellipse at 80% 100%,#7a1f2b99,transparent 55%),var(--olive);color:var(--linen);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:3rem;align-items:center;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.copy{position:relative;z-index:2}
+h1{font-size:clamp(3.2rem,8.5vw,8rem);margin-bottom:1.5rem}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+h1 .w span{display:inline-block;animation:up .9s calc(var(--i)*80ms + .5s) var(--ease) both}
+@keyframes up{from{translate:0 110%;rotate:5deg}}
+@keyframes rise{from{opacity:0;translate:0 30px}}
+.copy p{max-width:30rem;margin-bottom:2rem;animation:rise .8s .9s var(--ease) both}
+.actions{display:flex;flex-wrap:wrap;gap:1rem;animation:rise .8s 1.05s var(--ease) both}
+.stage{position:relative;height:min(76vh,46rem);animation:rise 1.2s .45s var(--ease) both}
+.stage .media{position:absolute;border:1px solid var(--brass)}
+.stage img{transition:transform .5s var(--ease)}
+.big{inset:0 0 0 12%;border-radius:999px 999px 0 0}
+.big img{animation:breathe 14s ease-in-out infinite alternate}
+@keyframes breathe{to{scale:1.12}}
+.small{width:44%;aspect-ratio:1;left:-4%;bottom:6%;border-radius:50%;box-shadow:0 20px 60px #0008}
+.cue{position:absolute;left:50%;translate:-50%;bottom:.75rem;text-align:center;text-decoration:none;font-size:.9rem;transition:opacity .3s,visibility .3s}
+.cue::after{content:"";display:block;width:1px;height:2.5rem;margin:.3rem auto 0;background:var(--brass);animation:drip 2s infinite}
+@keyframes drip{0%{scale:1 0;transform-origin:top}50%{scale:1;transform-origin:top}51%{transform-origin:bottom}100%{scale:1 0;transform-origin:bottom}}
 
-  /* About */
-  .about { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4rem; align-items: center; border-top: 1px solid var(--brass); }
-  .about p { margin-bottom: 1rem; max-width: 34rem; }
-  .photos { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); }
-  .photos .arch { grid-area: 1 / 1 / 2 / 9; height: 28rem; }
-  .photos .second { grid-area: 1 / 6 / 2 / 13; height: 16rem; align-self: end; margin-bottom: -3rem; border: .5rem solid var(--linen); position: relative; }
+.story{height:320vh;background:var(--olive);color:var(--linen)}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.window{position:absolute;inset:0;--k:calc(1 - var(--p,0));clip-path:inset(calc(var(--k)*16%) calc(var(--k)*22%) calc(var(--k)*8%) round calc(var(--k)*30vw) calc(var(--k)*30vw) 0 0)}
+.window img{position:absolute;inset:0;opacity:0;scale:1.15;transition:opacity .9s,scale 2s var(--ease)}
+.window img.on{opacity:1;scale:1}
+.window::after{content:"";position:absolute;inset:0;background:linear-gradient(#17241f66,#17241fcc)}
+.words{position:relative;text-align:center;padding:var(--pad);display:grid}
+.words div{grid-area:1/1;opacity:0;translate:0 40px;transition:opacity .35s,translate .6s var(--ease)}
+.words div.on{opacity:1;translate:0;transition-delay:.2s}
+.words h2{font-size:clamp(5rem,20vw,16rem);margin:0}
 
-  /* Contact */
-  .contact { background: var(--olive); color: var(--linen); display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 3rem; }
-  .contact h3 { margin: 1.75rem 0 .5rem; }
-  .contact address { font-style: normal; }
-  .contact .btn { margin-top: 2rem; }
-  iframe { width: 100%; height: 100%; min-height: 22rem; border: 1px solid var(--brass); }
-  footer { background: var(--olive); color: var(--linen); text-align: center; padding: 2rem var(--pad) 6rem; border-top: 1px solid rgba(184,151,90,.4); }
+.band{overflow:hidden;white-space:nowrap;padding:2rem 0;font:400 clamp(3rem,9vw,8rem)/1.2 "Bodoni Moda",serif;color:var(--pom)}
+.band span{display:inline-block}
+section.pad{padding:6rem var(--pad)}
+.menu{text-align:center;max-width:82rem;margin:auto}
+.tabs{display:inline-flex;position:relative;margin:2rem 0 3rem;padding:.35rem;background:#17241f14;border-radius:3rem;max-width:100%}
+.tabs button{position:relative;z-index:1;border:0;background:none;border-radius:3rem;font:600 1rem Figtree,sans-serif;color:var(--ink);padding:.75rem 1.5rem;cursor:pointer;transition:color .3s;touch-action:manipulation}
+.tabs button[aria-selected=true]{color:var(--linen)}
+.pill{position:absolute;top:.35rem;bottom:.35rem;left:0;background:var(--olive);border-radius:3rem;transition:translate .5s var(--ease),width .5s var(--ease)}
+.panel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem;text-align:left;perspective:1000px}
+.dish{position:relative;background:var(--olive);color:var(--linen);border-radius:12rem 12rem .5rem .5rem;overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s,box-shadow .4s;animation:rise .6s calc(var(--i)*80ms) var(--ease) both}
+.dish:nth-of-type(even){margin-top:2.5rem}
+.dish .media{aspect-ratio:4/5}
+.dish img{transition:scale .8s var(--ease)}
+.dish>div:last-child{padding:1.25rem}
+.dish h3{font-size:1.5rem}
+.dish p{color:#eef0eacc;margin:.4rem 0 .8rem}
+.dish span{display:inline-block;color:var(--brass);font-weight:600;font-size:1.25rem}
+.dish::after{content:"";position:absolute;inset:.5rem;border:1px solid var(--brass);border-radius:inherit;opacity:0;scale:1.04;transition:opacity .4s,scale .4s;pointer-events:none;background:radial-gradient(circle at var(--x,50%) var(--y,30%),#fff3,transparent 45%)}
+.dish:hover,.dish.on{box-shadow:0 30px 50px #17241f55}
+.dish:hover img,.dish.on img{scale:1.1}
+.dish:hover::after,.dish.on::after{opacity:1;scale:1}
 
-  .float {
-    position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 10;
-    box-shadow: 0 8px 24px rgba(0,0,0,.3); border-radius: 3rem;
-  }
+.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5rem;align-items:center}
+.about p{max-width:34rem;margin-bottom:1rem}
+.photos{position:relative;height:38rem}
+.photos .media{position:absolute}
+.photos .one{inset:0 25% 10% 0;border-radius:999px 999px 0 0}
+.photos .two{right:0;bottom:0;width:52%;height:45%;border:.6rem solid var(--linen)}
+.gallery{display:flex;gap:.6rem;height:32rem;margin:0 var(--pad) 6rem}
+.gallery button{flex:1 1 0;min-width:0;min-height:0;position:relative;border:0;border-radius:3rem;cursor:pointer;color:#fff;transition:flex-grow .7s var(--ease)}
+.gallery button.on{flex-grow:5}
+.gallery img{position:absolute;inset:0}
+.gallery b{position:absolute;left:1.25rem;bottom:1rem;font:400 1.6rem "Bodoni Moda",serif;white-space:nowrap;opacity:0;transition:opacity .4s;text-shadow:0 2px 12px #000}
+.gallery .on b{opacity:1}
 
-  /* Tablet and mobile */
-  @media (max-width: 850px) {
-    .toggle { display: block; }
-    nav {
-      position: fixed; inset: 0; background: var(--olive);
-      flex-direction: column; align-items: center; justify-content: center;
-      overflow-y: auto; visibility: hidden; opacity: 0; transition: opacity .3s, visibility .3s;
-    }
-    header.open nav { visibility: visible; opacity: 1; }
-    nav a { font: 400 2rem "Bodoni Moda", serif; }
-    section { padding-top: 4.5rem; padding-bottom: 4.5rem; }
-    .hero, .about, .contact, .panel { grid-template-columns: minmax(0,1fr); }
-    .hero { padding-top: 7rem; gap: 3rem; }
-    .hero .arch { height: 28rem; }
-    .photos { margin-bottom: 3rem; }
-    .photos .arch { height: 22rem; }
-    .photos .second { height: 12rem; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-  }
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem;background:var(--olive);color:var(--linen);border-radius:50% 50% 0 0/8rem 8rem 0 0}
+section.pad.contact{padding-top:10rem}
+address{font-style:normal}
+.contact h3{margin:1.75rem 0 .5rem;color:var(--brass)}
+.contact .btn{margin-top:2rem}
+iframe{width:100%;height:100%;min-height:24rem;border:0;border-radius:12rem 12rem 0 0;filter:sepia(.35) saturate(.8)}
+footer{background:var(--olive);color:var(--linen);text-align:center;padding:2rem var(--pad) 6rem;border-top:1px solid #b8975a55}
+.float{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:25;box-shadow:0 8px 24px #0006}
+.js .r{opacity:0;translate:0 40px;transition:opacity .7s,translate .8s var(--ease);transition-delay:var(--d,0s)}
+.js .r.in,.js .r:focus-within{opacity:1;translate:0}
+
+@media(max-width:1050px){.panel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){
+.toggle{display:block}
+nav{position:fixed;top:0;left:0;width:100%;height:100vh;height:100dvh;overflow-y:auto;flex-direction:column;align-items:center;justify-content:safe center;gap:1.5rem;padding:5rem 0 2rem;background:var(--olive);clip-path:circle(0 at 92% 2rem);visibility:hidden;transition:clip-path .6s var(--ease),visibility .6s}
+.open nav{clip-path:circle(150% at 92% 2rem);visibility:visible}
+nav a{font:400 2.2rem "Bodoni Moda",serif}
+.hero,.about,.contact{grid-template-columns:minmax(0,1fr)}
+.stage{height:28rem}.cue{display:none}
+.photos{height:28rem}
+.gallery{flex-direction:column;height:36rem;margin-bottom:4rem}
+.gallery button{border-radius:1.5rem}
+.gallery b{opacity:1;font-size:1.3rem;bottom:.4rem}
+}
+@media(max-width:520px){
+.panel{grid-template-columns:minmax(0,1fr);max-width:22rem;margin:auto}
+.dish:nth-of-type(even){margin-top:0}
+.tabs{display:flex}
+.tabs button{flex:1 1 auto;padding:.7rem .25rem;font-size:.9rem}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition:none!important}
+.loader,canvas{display:none}
+.cue::after{display:none}
+.story{height:auto}.pin{position:relative;height:auto;min-height:100svh}
+.window{clip-path:none}
+.words div{grid-area:auto;opacity:1;translate:0;margin:2rem 0}
+.js .r{opacity:1;translate:0}
+}
 </style>
 </head>
 <body>
-
-<header id="header">
+<a class="skip" href="#menu">Skip to menu</a>
+<div class="loader" aria-hidden="true">Saffra</div>
+<div class="progress" aria-hidden="true"></div>
+<header>
   <a class="logo" href="#home">Saffra</a>
-  <button class="toggle" id="toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  <button type="button" class="toggle" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
-    <a href="#home">Home</a>
-    <a href="#menu">Our menu</a>
-    <a href="#about">About</a>
-    <a href="#contact">Visit us</a>
+    <a href="#home">Home</a><a href="#menu">Our menu</a><a href="#about">About</a><a href="#contact">Visit us</a>
   </nav>
 </header>
 
 <main>
-  <section class="hero" id="home">
-    <div>
-      <h1>Dinner from the wood fire</h1>
-      <p>Modern Mediterranean cooking, made for sharing and served without hurry.</p>
-      <div class="actions">
-        <a class="btn btn-main whatsapp" href="#contact">Reserve on WhatsApp</a>
-        <a class="btn" href="#menu">See the menu</a>
-      </div>
+<section class="hero" id="home">
+  <canvas aria-hidden="true"></canvas>
+  <div class="copy">
+    <h1 aria-label="Dinner from the wood fire">Dinner from the wood fire</h1>
+    <p>Modern Mediterranean cooking, made for sharing and served without hurry.</p>
+    <div class="actions">
+      <a class="btn main wa" href="https://wa.me/201122277828">Reserve on WhatsApp</a>
+      <a class="btn" href="#menu">See the menu</a>
     </div>
-    <div class="arch">
-      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80" alt="Warmly lit restaurant dining room">
-    </div>
-  </section>
+  </div>
+  <div class="stage">
+    <div class="media big" data-speed="-.08"><img data-id="1517248135467-4c7edcad34c4" data-w="1100" alt="Warmly lit restaurant dining room"></div>
+    <div class="media small" data-speed=".18"><img data-id="1544025162-d76694265947" data-w="600" alt="Flame-grilled dish"></div>
+  </div>
+  <a class="cue" href="#fire">Scroll</a>
+</section>
 
-  <section id="menu">
-    <div class="menu">
-      <h2>Our menu</h2>
-      <p>Seasonal plates, cooked over oak and olive wood.</p>
-      <div class="tabs" role="tablist" aria-label="Menu courses">
-        <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Starters</button>
-        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Mains</button>
-        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Desserts</button>
-        <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Drinks</button>
-      </div>
+<section class="story" id="fire" aria-label="Our wood fire">
+  <div class="pin">
+    <div class="window media">
+      <img class="on" data-id="1555939594-58d7cb561ad1" data-w="1600" alt="">
+      <img data-id="1544025162-d76694265947" data-w="1600" alt="">
+      <img data-id="1556910103-1c02745aae4d" data-w="1600" alt="">
+    </div>
+    <div class="words">
+      <div class="on"><h2>Bake</h2><p>Seasonal plates, cooked over oak and olive wood.</p></div>
+      <div><h2>Roast</h2><p>Good ingredients, an open flame and time to enjoy them.</p></div>
+      <div><h2>Smoke</h2><p>Drawing on the flavours of the Mediterranean coast.</p></div>
+    </div>
+  </div>
+</section>
 
-      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
-        <article class="dish"><div><h3>Charred flatbread</h3><span>£90</span></div><p>Za'atar, cultured butter, sea salt</p></article>
-        <article class="dish"><div><h3>Smoked aubergine</h3><span>£100</span></div><p>Tahini, pomegranate, mint</p></article>
-        <article class="dish"><div><h3>Fire-roasted prawns</h3><span>£280</span></div><p>Chilli, garlic, preserved lemon</p></article>
-        <article class="dish"><div><h3>Whipped feta</h3><span>£90</span></div><p>Burnt honey, thyme, pistachio</p></article>
-      </div>
-      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
-        <article class="dish"><div><h3>Lamb shoulder</h3><span>£650</span></div><p>Slow-roasted, date glaze, herbs</p></article>
-        <article class="dish"><div><h3>Whole sea bream</h3><span>£620</span></div><p>Fennel, capers, lemon oil</p></article>
-        <article class="dish"><div><h3>Saffron chicken</h3><span>£1100</span></div><p>Half chicken, garlic yoghurt</p></article>
-        <article class="dish"><div><h3>Wood-fired cauliflower</h3><span>£390</span></div><p>Almond cream, golden raisins</p></article>
-      </div>
-      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
-        <article class="dish"><div><h3>Burnt cheesecake</h3><span>£230</span></div><p>Orange blossom, roasted figs</p></article>
-        <article class="dish"><div><h3>Olive oil cake</h3><span>£200</span></div><p>Citrus, whipped mascarpone</p></article>
-        <article class="dish"><div><h3>Chocolate tart</h3><span>£190</span></div><p>Sea salt, hazelnut</p></article>
-        <article class="dish"><div><h3>Rose milk pudding</h3><span>£270</span></div><p>Pistachio, pomegranate</p></article>
-      </div>
-      <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
-        <article class="dish"><div><h3>Mint lemonade</h3><span>£100</span></div><p>Fresh lemon, crushed ice</p></article>
-        <article class="dish"><div><h3>Hibiscus cooler</h3><span>£120</span></div><p>Ginger, lime</p></article>
-        <article class="dish"><div><h3>Cardamom coffee</h3><span>£70</span></div><p>Slow-brewed, served with dates</p></article>
-        <article class="dish"><div><h3>Fresh herb tea</h3><span>£60</span></div><p>Sage, mint, verbena</p></article>
-      </div>
-    </div>
-  </section>
+<div class="band" aria-hidden="true"><span>Oak and olive wood, open flame, shared plates, oak and olive wood, open flame, shared plates</span></div>
 
-  <section class="about" id="about">
-    <div>
-      <h2>A table built around fire</h2>
-      <p>Saffra began with a simple idea: good ingredients, an open flame and time to enjoy them.</p>
-      <p>Our kitchen bakes, roasts and smokes over wood, drawing on the flavours of the Mediterranean coast.</p>
-    </div>
-    <div class="photos">
-      <div class="arch"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80" alt="Cooking in the kitchen" loading="lazy"></div>
-      <img class="second" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80" alt="Flame-grilled dish" loading="lazy">
-    </div>
-  </section>
+<section class="pad" id="menu">
+<div class="menu">
+  <h2 class="r">Our menu</h2>
+  <p class="r">Seasonal plates, cooked over oak and olive wood.</p>
+  <div class="tabs" role="tablist" aria-label="Menu courses">
+    <span class="pill" aria-hidden="true"></span>
+    <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Starters</button>
+    <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Mains</button>
+    <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Desserts</button>
+    <button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Drinks</button>
+  </div>
+  <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
+    <article data-img="1540189549336-e6e99c3679fe"><h3>Charred flatbread</h3><p>Za'atar, cultured butter, sea salt</p><span>£90</span></article>
+    <article data-img="1476224203421-9ac39bcb3327"><h3>Smoked aubergine</h3><p>Tahini, pomegranate, mint</p><span>£100</span></article>
+    <article data-img="1504674900247-0877df9cc836"><h3>Fire-roasted prawns</h3><p>Chilli, garlic, preserved lemon</p><span>£280</span></article>
+    <article data-img="1414235077428-338989a2e8c0"><h3>Whipped feta</h3><p>Burnt honey, thyme, pistachio</p><span>£90</span></article>
+  </div>
+  <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>
+    <article data-img="1544025162-d76694265947"><h3>Lamb shoulder</h3><p>Slow-roasted, date glaze, herbs</p><span>£650</span></article>
+    <article data-img="1467003909585-2f8a72700288"><h3>Whole sea bream</h3><p>Fennel, capers, lemon oil</p><span>£620</span></article>
+    <article data-img="1555939594-58d7cb561ad1"><h3>Saffron chicken</h3><p>Half chicken, garlic yoghurt</p><span>£1100</span></article>
+    <article data-img="1540189549336-e6e99c3679fe"><h3>Wood-fired cauliflower</h3><p>Almond cream, golden raisins</p><span>£390</span></article>
+  </div>
+  <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
+    <article data-img="1533134242443-d4fd215305ad"><h3>Burnt cheesecake</h3><p>Orange blossom, roasted figs</p><span>£230</span></article>
+    <article data-img="1551024506-0bccd828d307"><h3>Olive oil cake</h3><p>Citrus, whipped mascarpone</p><span>£200</span></article>
+    <article data-img="1578985545062-69928b1d9587"><h3>Chocolate tart</h3><p>Sea salt, hazelnut</p><span>£190</span></article>
+    <article data-img="1551024506-0bccd828d307"><h3>Rose milk pudding</h3><p>Pistachio, pomegranate</p><span>£270</span></article>
+  </div>
+  <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0" hidden>
+    <article data-img="1513558161293-cdaf765ed2fd"><h3>Mint lemonade</h3><p>Fresh lemon, crushed ice</p><span>£100</span></article>
+    <article data-img="1470337458703-46ad1756a187"><h3>Hibiscus cooler</h3><p>Ginger, lime</p><span>£120</span></article>
+    <article data-img="1509042239860-f550ce710b93"><h3>Cardamom coffee</h3><p>Slow-brewed, served with dates</p><span>£70</span></article>
+    <article data-img="1513558161293-cdaf765ed2fd"><h3>Fresh herb tea</h3><p>Sage, mint, verbena</p><span>£60</span></article>
+  </div>
+</div>
+</section>
 
-  <section class="contact" id="contact">
-    <div>
-      <h2>Visit us</h2>
-      <address>Zamalek, Cairo, Egypt</address>
-      <h3>Opening hours</h3>
-      <p>Sunday to Saturday: 3 pm to 1 am<br>Friday: 3 pm to 11:30 pm</p>
-      <h3>Contact</h3>
-      <p><a href="tel:+201122277828">+20 112 227 7828</a><br><a href="mailto:zomieldib@gmail.com">zomieldib@gmail.com</a></p>
-      <a class="btn btn-main whatsapp" href="#contact">Reserve on WhatsApp</a>
-    </div>
-    <!-- Sample location: change "Valletta, Malta" to your address -->
-<iframe title="Map showing a sample location" loading="lazy" src="https://www.google.com/maps?q=Zamalek,Cairo,Egypt&output=embed"></iframe>
-  </section>
+<section class="pad about" id="about">
+  <div>
+    <h2 class="r">A table built around fire</h2>
+    <p class="r" style="--d:.1s">Saffra began with a simple idea: good ingredients, an open flame and time to enjoy them.</p>
+    <p class="r" style="--d:.2s">Our kitchen bakes, roasts and smokes over wood, drawing on the flavours of the Mediterranean coast.</p>
+  </div>
+  <div class="photos">
+    <div class="media one" data-speed=".06"><img data-id="1556910103-1c02745aae4d" data-w="900" alt="Cooking in the kitchen"></div>
+    <div class="media two" data-speed="-.12"><img data-id="1504674900247-0877df9cc836" data-w="700" alt="A plated dish to share"></div>
+  </div>
+</section>
+
+<div class="gallery r" role="group" aria-label="Gallery">
+  <button type="button" class="media on" aria-pressed="true"><img data-id="1414235077428-338989a2e8c0" data-w="1200" alt=""><b>The table</b></button>
+  <button type="button" class="media" aria-pressed="false"><img data-id="1555939594-58d7cb561ad1" data-w="1200" alt=""><b>The fire</b></button>
+  <button type="button" class="media" aria-pressed="false"><img data-id="1540189549336-e6e99c3679fe" data-w="1200" alt=""><b>The season</b></button>
+  <button type="button" class="media" aria-pressed="false"><img data-id="1470337458703-46ad1756a187" data-w="1200" alt=""><b>The evening</b></button>
+</div>
+
+<section class="pad contact" id="contact">
+  <div class="r">
+    <h2>Visit us</h2>
+    <address>Zamalek, Cairo, Egypt</address>
+    <h3>Opening hours</h3>
+    <p>Sunday to Saturday: 3 pm to 1 am<br>Friday: 3 pm to 11:30 pm</p>
+    <h3>Contact</h3>
+    <p><a href="tel:+201122277828">+20 112 227 7828</a><br><a href="mailto:zomieldib@gmail.com">zomieldib@gmail.com</a></p>
+    <a class="btn main wa" href="https://wa.me/201122277828">Reserve on WhatsApp</a>
+  </div>
+  <iframe title="Map of Zamalek, Cairo" loading="lazy" src="https://www.google.com/maps?q=Zamalek,Cairo,Egypt&output=embed"></iframe>
+</section>
 </main>
-
-<footer>© <span id="year"></span> Saffra. A fictional restaurant.</footer>
-
-<a class="btn btn-main float whatsapp" href="#contact">WhatsApp</a>
+<footer>© <span id="year">2026</span> Saffra. A fictional restaurant.</footer>
+<a class="btn main float wa" href="https://wa.me/201122277828">WhatsApp</a>
 
 <script>
-  // Change this to your number: country code first, digits only
-  const WHATSAPP_NUMBER = "01122277828";
-  const MESSAGE = "Hello Saffra, I'd like to reserve a table.\nName:\nDate:\nTime:\nGuests:";
+// Country code first, digits only (also update the three wa.me links above)
+const WHATSAPP_NUMBER = "201122277828";
+const MESSAGE = "Hello Saffra, I'd like to reserve a table.\nName:\nDate:\nTime:\nGuests:";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+document.documentElement.classList.add("js");
 
-  // WhatsApp buttons
-  document.querySelectorAll(".whatsapp").forEach(link => {
-    link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(MESSAGE)}`;
-    link.target = "_blank";
-    link.rel = "noopener";
+$$(".wa").forEach(a => Object.assign(a, {href:`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(MESSAGE)}`, target:"_blank", rel:"noopener"}));
+
+// Menu cards
+$$(".panel").forEach(p => [...p.children].forEach((a, i) => {
+  const name = a.querySelector("h3").textContent;
+  a.className = "dish"; a.style.setProperty("--i", i);
+  a.innerHTML = `<div class="media"><img data-id="${a.dataset.img}" data-w="700" alt="${name}"></div><div>${a.innerHTML}</div>`;
+}));
+
+// Images, sized to the screen, with a branded fallback
+const FALLBACK = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="#17241F"/><text x="200" y="260" text-anchor="middle" font-family="serif" font-size="56" fill="#B8975A">Saffra</text></svg>');
+$$("img[data-id]").forEach(img => {
+  const w = Math.min(+img.dataset.w, Math.ceil(innerWidth * Math.min(devicePixelRatio, 2)));
+  img.onerror = () => { img.onerror = null; img.src = FALLBACK; };
+  if (img.closest(".hero")) img.fetchPriority = "high"; else img.loading = "lazy";
+  img.decoding = "async";
+  img.src = `https://images.unsplash.com/photo-${img.dataset.id}?auto=format&fit=crop&w=${w}&q=75`;
+});
+
+// Headline words
+const h1 = $("h1");
+h1.innerHTML = h1.textContent.split(" ").map((w,i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`).join(" ");
+
+// Navigation
+const header = $("header"), toggle = $(".toggle");
+function setMenu(open) {
+  header.classList.toggle("open", open);
+  header.classList.remove("away");
+  toggle.setAttribute("aria-expanded", open);
+  toggle.textContent = open ? "Close" : "Menu";
+  document.documentElement.style.overflow = open ? "hidden" : "";
+  $$("main, footer, .float").forEach(el => el.inert = open);
+}
+toggle.onclick = () => setMenu(!header.classList.contains("open"));
+$$("nav a, .logo").forEach(a => a.addEventListener("click", () => setMenu(false)));
+addEventListener("keydown", e => {
+  if (e.key === "Escape" && header.classList.contains("open")) { setMenu(false); toggle.focus(); }
+});
+matchMedia("(min-width: 851px)").addEventListener("change", e => e.matches && setMenu(false));
+
+// Tabs
+const tabs = $$('[role="tab"]'), pill = $(".pill");
+function movePill() {
+  const t = $('[role="tab"][aria-selected="true"]');
+  pill.style.width = t.offsetWidth + "px";
+  pill.style.translate = t.offsetLeft + "px";
+}
+function selectTab(sel) {
+  tabs.forEach(t => {
+    const on = t === sel;
+    t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
   });
+  movePill();
+}
+tabs.forEach((t, i) => {
+  t.onclick = () => selectTab(t);
+  t.onkeydown = e => {
+    const to = {ArrowRight:i + 1, ArrowLeft:i - 1, Home:0, End:tabs.length - 1}[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    const n = tabs[(to + tabs.length) % tabs.length];
+    selectTab(n); n.focus();
+  };
+});
+new ResizeObserver(movePill).observe($(".tabs"));
+document.fonts.ready.then(movePill);
 
-  // Navigation
-  const header = document.getElementById("header");
-  const toggle = document.getElementById("toggle");
-
-  function setMenu(open) {
-    header.classList.toggle("open", open);
-    toggle.setAttribute("aria-expanded", open);
-    toggle.textContent = open ? "Close" : "Menu";
-    document.body.style.overflow = open ? "hidden" : "";
-  }
-  toggle.addEventListener("click", () => setMenu(!header.classList.contains("open")));
-  document.querySelectorAll("#nav a, .logo").forEach(a => a.addEventListener("click", () => setMenu(false)));
-  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
-  window.matchMedia("(min-width: 851px)").addEventListener("change", () => setMenu(false));
-
-  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 30);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  // Menu tabs (click or arrow keys)
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
-
-  function selectTab(selected) {
-    tabs.forEach(tab => {
-      const active = tab === selected;
-      tab.setAttribute("aria-selected", active);
-      tab.tabIndex = active ? 0 : -1;
-      document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
-    });
-  }
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => selectTab(tab));
-    tab.addEventListener("keydown", e => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (!step) return;
-      const next = tabs[(i + step + tabs.length) % tabs.length];
-      selectTab(next);
-      next.focus();
-    });
+// Gallery: tap, hover or keyboard
+const shots = $$(".gallery button");
+shots.forEach(b => {
+  const pick = () => shots.forEach(x => {
+    x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b);
   });
+  b.onclick = b.onfocus = pick;
+  if (mouse) b.onmouseenter = pick;
+});
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+// Reveals, active nav link, and card highlight on touch screens
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
+}), {threshold:.1});
+$$(".r").forEach(el => seen.observe(el));
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  $$("nav a").forEach(a => {
+    const on = a.hash === "#" + e.target.id;
+    a.classList.toggle("active", on);
+    on ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current");
+  });
+}), {rootMargin:"-45% 0px -50%"});
+$$("#home,#menu,#about,#contact").forEach(s => spy.observe(s));
+if (!mouse) {
+  const focusCard = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("on", e.isIntersecting)), {rootMargin:"-40% 0px -40%"});
+  $$(".dish").forEach(d => focusCard.observe(d));
+}
+
+// Scroll effects: measure on layout change, only write while scrolling
+const story = $(".story"), pin = $(".pin"), band = $(".band"), bandText = $(".band span");
+const slides = $$(".window img"), words = $$(".words div"), layers = $$("[data-speed]");
+let H, max, storyTop, storyLen, bandTop, spots, last = scrollY, step = 0, waiting = false;
+const topOf = el => el.getBoundingClientRect().top + scrollY;
+function measure() {
+  H = innerHeight;
+  max = Math.max(1, document.documentElement.scrollHeight - H);
+  storyTop = topOf(story); storyLen = Math.max(1, story.offsetHeight - pin.offsetHeight);
+  bandTop = topOf(band);
+  spots = layers.map(el => ({el, top:topOf(el.parentElement), height:el.parentElement.offsetHeight, speed:el.dataset.speed * (innerWidth > 850 ? 1 : .3)}));
+  schedule();
+}
+function paint() {
+  waiting = false;
+  const y = scrollY;
+  header.classList.toggle("scrolled", y > 30);
+  if (Math.abs(y - last) > 6) {
+    header.classList.toggle("away", y > last && y > H && !header.classList.contains("open"));
+    last = y;
+  }
+  $(".progress").style.transform = `scaleX(${y / max})`;
+  const cue = $(".cue");
+  cue.style.opacity = y > 60 ? 0 : 1;
+  cue.style.visibility = y > 60 ? "hidden" : "visible";
+  if (calm) return;
+  const p = Math.min(1, Math.max(0, (y - storyTop) / storyLen));
+  story.style.setProperty("--p", Math.min(1, p * 2.5));
+  const next = Math.min(2, Math.floor(p * 3));
+  if (next !== step) {
+    step = next;
+    [slides, words].forEach(list => list.forEach((el, i) => el.classList.toggle("on", i === step)));
+  }
+  spots.forEach(s => {
+    const top = s.top - y;
+    if (top < H && top + s.height > 0) s.el.style.translate = `0 ${(top - 80) * s.speed}px`;
+  });
+  if (bandTop - y < H && bandTop - y > -300) bandText.style.translate = `${(y + H - bandTop) * -.25}px`;
+}
+function schedule() { if (!waiting) { waiting = true; requestAnimationFrame(paint); } }
+addEventListener("scroll", schedule, {passive:true});
+addEventListener("resize", measure);
+addEventListener("load", measure);
+new ResizeObserver(measure).observe(document.body);
+measure();
+
+// Magnetic buttons and tilting cards (mouse only)
+if (mouse && !calm) {
+  $$(".btn").forEach(b => {
+    b.onpointermove = e => {
+      const r = b.getBoundingClientRect();
+      b.style.translate = `${(e.clientX - r.left - r.width/2) * .15}px ${(e.clientY - r.top - r.height/2) * .25}px`;
+    };
+    b.onpointerleave = () => b.style.translate = "";
+  });
+  $$(".dish, .stage").forEach(c => {
+    let r;
+    c.onpointerenter = () => r = c.getBoundingClientRect();
+    c.onpointermove = e => {
+      r = r || c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      if (c.matches(".stage")) {
+        c.querySelectorAll("img").forEach((img, i) => img.style.transform = `translate(${(x-.5)*(i?-22:12)}px,${(y-.5)*(i?-22:12)}px)`);
+      } else {
+        const s = c.style;
+        s.setProperty("--x", x*100 + "%"); s.setProperty("--y", y*100 + "%");
+        s.setProperty("--rx", (.5-y)*8 + "deg"); s.setProperty("--ry", (x-.5)*8 + "deg");
+      }
+    };
+    c.onpointerleave = () => {
+      r = null;
+      c.style.removeProperty("--rx"); c.style.removeProperty("--ry");
+      if (c.matches(".stage")) c.querySelectorAll("img").forEach(img => img.style.transform = "");
+    };
+  });
+}
+
+// Rising embers, paused when the hero is off screen
+if (!calm) {
+  const cv = $("canvas"), ctx = cv.getContext("2d");
+  let raf, before = 0;
+  new ResizeObserver(() => { cv.width = cv.clientWidth; cv.height = cv.clientHeight; }).observe(cv);
+  const dots = Array.from({length: innerWidth < 700 ? 25 : 55}, () => ({x:Math.random(), y:Math.random(), r:Math.random()*2+.5, v:Math.random()*.0001+.00003}));
+  function draw(t) {
+    const dt = Math.min(50, t - before); before = t;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = "#e0a85a";
+    dots.forEach(d => {
+      d.y -= d.v * dt; if (d.y < 0) d.y = 1;
+      ctx.globalAlpha = d.y * .8;
+      ctx.beginPath();
+      ctx.arc(d.x*cv.width + Math.sin(t/900 + d.r*9)*14, d.y*cv.height, d.r, 0, 7);
+      ctx.fill();
+    });
+    raf = requestAnimationFrame(draw);
+  }
+  new IntersectionObserver(([e]) => {
+    cancelAnimationFrame(raf);
+    if (e.isIntersecting) raf = requestAnimationFrame(draw);
+  }).observe($(".hero"));
+}
+$("#year").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
